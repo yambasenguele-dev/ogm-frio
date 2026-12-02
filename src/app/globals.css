@@ -141,9 +141,18 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Nunca permitir scroll/faixa horizontal no telemóvel.
+       "clip" não cria contexto de scroll (não estraga position: fixed/sticky);
+       "hidden" fica como alternativa para navegadores antigos. */
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 }
 
@@ -161,6 +170,9 @@
 
 .marquesina-automatica {
   animation: deslizar-marquesina 45s linear infinite;
+  /* A pista é larga (2 listas lado a lado) mas fica contida no pai
+     com overflow oculto: nunca aumenta a largura da página. */
+  will-change: transform;
 }
 
 .marquesina-automatica:hover {

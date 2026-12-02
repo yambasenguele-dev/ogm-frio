@@ -72,7 +72,7 @@ export function Depoimentos() {
   return (
     <section
       id="depoimentos"
-      className="py-24 lg:py-32 bg-gelo overflow-hidden"
+      className="py-24 lg:py-32 bg-gelo overflow-x-clip max-w-full"
       aria-label="Depoimentos de clientes da OGM FRIO"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -91,12 +91,12 @@ export function Depoimentos() {
       </div>
 
       {/* ---------- Marquesina contínua ---------- */}
-      <div className="mt-14 relative">
+      <div className="mt-14 relative w-full max-w-full overflow-x-hidden">
         {/* Esvanecer nas bordas esquerda e direita */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-gelo to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-gelo to-transparent" />
 
-        <div className="overflow-hidden py-4">
+        <div className="w-full max-w-full overflow-x-hidden py-4">
           <div className="marquesina-automatica flex w-max">
             {listaDuplicada.map((depoimento, indice) => (
               <CartaoDepoimento

@@ -11,7 +11,7 @@ export function SobreNos() {
   return (
     <section
       id="sobre-nos"
-      className="py-24 lg:py-32 bg-white"
+      className="py-24 lg:py-32 bg-white overflow-x-clip"
       aria-label="Sobre a OGM FRIO"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
