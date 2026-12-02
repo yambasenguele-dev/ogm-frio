@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "pest control professional in protective suit spraying disinfection indoors"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "pest control professional in protective suit spraying disinfection indoors",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eaafa2136be0.png",
+      "caption": "",
+      "source": "SoFyre",
+      "original_width": "1946px",
+      "original_height": "1946px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5dcf83aa980e.jpg",
+      "caption": "",
+      "source": "Mitti",
+      "original_width": "1024px",
+      "original_height": "768px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/697befbd8513.jpg",
+      "caption": "",
+      "source": "The Home Depot",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b7061e8a20cf.png",
+      "caption": "",
+      "source": "SoFyre",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bff4ffc910f9.jpg",
+      "caption": "",
+      "source": "Michaelis Corporation",
+      "original_width": "1500px",
+      "original_height": "1000px"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "air conditioner cooling modern living room interior blue tones"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "air conditioner cooling modern living room interior blue tones",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c9318222f0fa.jpg",
+      "caption": "",
+      "source": "Ideal Home",
+      "original_width": "3200px",
+      "original_height": "1800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e2458aa45e67.jpg",
+      "caption": "",
+      "source": "House Beautiful",
+      "original_width": "1152px",
+      "original_height": "1728px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/16bf8345418d.jpg",
+      "caption": "",
+      "source": "Good Housekeeping",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9e6d16f5f5fb.png",
+      "caption": "",
+      "source": "www.blueair.com",
+      "original_width": "768px",
+      "original_height": "1085px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/64c02238738f.jpg",
+      "caption": "",
+      "source": "Livingetc",
+      "original_width": "2395px",
+      "original_height": "2395px"
+    }
+  ]
+}

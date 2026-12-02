@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "modern clean bathroom interior with new sink and toilet plumbing installation"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "modern clean bathroom interior with new sink and toilet plumbing installation",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9b6cb6bab2b9.jpg",
+      "caption": "",
+      "source": "Fontan Architecture",
+      "original_width": "1200px",
+      "original_height": "1800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cfc5b4bc7b4d.jpg",
+      "caption": "",
+      "source": "Toll Brothers",
+      "original_width": "1680px",
+      "original_height": "648px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ec69d35d2aa2.jpg",
+      "caption": "",
+      "source": "DigsDigs",
+      "original_width": "1000px",
+      "original_height": "1249px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e06d916b144e.jpg",
+      "caption": "",
+      "source": "Sweeten",
+      "original_width": "2560px",
+      "original_height": "1695px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/093f24d9ca02.jpg",
+      "caption": "",
+      "source": "Livingetc",
+      "original_width": "2048px",
+      "original_height": "3072px"
+    }
+  ]
+}

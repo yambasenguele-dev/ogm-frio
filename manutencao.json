@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "hvac technician servicing air conditioner outdoor condenser unit with tools"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "hvac technician servicing air conditioner outdoor condenser unit with tools",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f977ba803418.jpeg",
+      "caption": "",
+      "source": "Palmetto Solar",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6b6757a56594.jpeg",
+      "caption": "",
+      "source": "This Old House",
+      "original_width": "1920px",
+      "original_height": "1097px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fcbd1043b2b5.jpg",
+      "caption": "",
+      "source": "Amazon.com",
+      "original_width": "894px",
+      "original_height": "882px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7846065d35b5.jpeg",
+      "caption": "",
+      "source": "This Old House",
+      "original_width": "1782px",
+      "original_height": "1307px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6558d468bcf1.jpg",
+      "caption": "",
+      "source": "Amazon.com",
+      "original_width": "1600px",
+      "original_height": "1600px"
+    }
+  ]
+}
