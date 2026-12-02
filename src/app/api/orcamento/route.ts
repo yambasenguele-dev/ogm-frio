@@ -7,7 +7,6 @@
 
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
 
 // ---------- Validação dos dados recebidos ----------
 const esquemaPedidoOrcamento = z.object({
@@ -36,26 +35,42 @@ export async function POST(pedido: Request) {
 
     const dados = resultado.data;
 
-    // Guardar o pedido na base de dados
-    const pedidoGuardado = await db.pedidoOrcamento.create({
-      data: {
-        nome: dados.nome,
-        telefone: dados.telefone,
-        servico: dados.servico,
-        mensagem: dados.mensagem ?? null,
-        origem: "site",
-      },
-    });
+    // Guardar o pedido na base de dados (melhor esforço).
+    // No Vercel o SQLite em ficheiro não é gravável: nesse caso o pedido
+    // fica registado nos logs do servidor e o site continua a funcionar
+    // (o cliente já foi encaminhado para o WhatsApp pelo formulário).
+    try {
+      const { db } = await import("@/lib/db");
+      const pedidoGuardado = await db.pedidoOrcamento.create({
+        data: {
+          nome: dados.nome,
+          telefone: dados.telefone,
+          servico: dados.servico,
+          mensagem: dados.mensagem ?? null,
+          origem: "site",
+        },
+      });
 
-    return NextResponse.json(
-      {
-        sucesso: true,
-        mensagem:
-          "Pedido de orçamento registado com sucesso. A equipa OGM FRIO entrará em contacto.",
-        idPedido: pedidoGuardado.id,
-      },
-      { status: 201 }
-    );
+      return NextResponse.json(
+        {
+          sucesso: true,
+          guardado: true,
+          mensagem:
+            "Pedido de orçamento registado com sucesso. A equipa OGM FRIO entrará em contacto.",
+          idPedido: pedidoGuardado.id,
+        },
+        { status: 201 }
+      );
+    } catch (erroBd) {
+      console.error("Base de dados indisponível. Pedido recebido:", {
+        ...dados,
+        erro: erroBd instanceof Error ? erroBd.message : String(erroBd),
+      });
+      return NextResponse.json(
+        { sucesso: true, guardado: false },
+        { status: 202 }
+      );
+    }
   } catch (erro) {
     console.error("Erro ao registar pedido de orçamento:", erro);
     return NextResponse.json(

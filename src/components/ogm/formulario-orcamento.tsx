@@ -8,20 +8,42 @@
 // ============================================================
 
 import { useState } from "react";
-import { Send, Loader2, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { SeletorServico } from "@/components/ogm/seletor-servico";
 import { useToast } from "@/hooks/use-toast";
-import { listaServicos, criarLinkWhatsApp } from "@/lib/empresa";
+import { criarLinkWhatsApp } from "@/lib/empresa";
+
+interface DadosPedido {
+  nome: string;
+  telefone: string;
+  servico: string;
+  mensagem: string;
+}
+
+// Regista o pedido na base de dados EM SEGUNDO PLANO.
+// É "melhor esforço": se falhar (ex.: SQLite indisponível no Vercel),
+// nunca afeta o utilizador — o contacto já foi feito via WhatsApp.
+async function registarPedidoEmSegundoPlano(dados: DadosPedido) {
+  const controlo = new AbortController();
+  const limite = setTimeout(() => controlo.abort(), 8000);
+  try {
+    await fetch("/api/orcamento", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+      keepalive: true,
+      signal: controlo.signal,
+    });
+  } catch (erro) {
+    console.warn("Pedido não registado na base de dados (ignorado):", erro);
+  } finally {
+    clearTimeout(limite);
+  }
+}
 
 export function FormularioOrcamento() {
   const { toast } = useToast();
@@ -31,75 +53,66 @@ export function FormularioOrcamento() {
   const [telefone, setTelefone] = useState("");
   const [servico, setServico] = useState<string>("");
   const [mensagem, setMensagem] = useState("");
-  const [aEnviar, setAEnviar] = useState(false);
   const [enviado, setEnviado] = useState(false);
+  const [tentou, setTentou] = useState(false);
+  const [linkWhatsApp, setLinkWhatsApp] = useState("");
+
+  const telefoneValido = telefone.replace(/\D/g, "").length >= 9;
 
   // ---------- Submissão do pedido de orçamento ----------
-  async function submeterPedido(evento: React.FormEvent) {
+  function submeterPedido(evento: React.FormEvent) {
     evento.preventDefault();
+    setTentou(true);
 
-    if (!nome.trim() || !telefone.trim() || !servico) {
+    if (!nome.trim() || !telefoneValido || !servico) {
       toast({
         title: "Faltam informações",
         description:
-          "Preencha o nome, o telefone e escolha o serviço para continuar.",
+          "Preencha o nome, um telefone válido (9 dígitos) e escolha o serviço.",
         variant: "destructive",
       });
       return;
     }
 
-    setAEnviar(true);
+    const dados: DadosPedido = {
+      nome: nome.trim(),
+      telefone: telefone.trim(),
+      servico,
+      mensagem: mensagem.trim(),
+    };
 
-    try {
-      // 1) Guardar o pedido na base de dados da empresa
-      const resposta = await fetch("/api/orcamento", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: nome.trim(),
-          telefone: telefone.trim(),
-          servico,
-          mensagem: mensagem.trim(),
-        }),
-      });
+    // 1) Abrir o WhatsApp IMEDIATAMENTE (dentro do toque do utilizador,
+    //    para o navegador não bloquear) com a mensagem pré-preenchida.
+    const textoWhatsApp =
+      `Olá! Vi o site da OGM FRIO e quero orçamento para ${dados.servico}.\n\n` +
+      `Nome: ${dados.nome}\n` +
+      `Telefone: ${dados.telefone}` +
+      (dados.mensagem ? `\n\nDetalhes: ${dados.mensagem}` : "");
+    const ligacao = criarLinkWhatsApp(textoWhatsApp);
+    setLinkWhatsApp(ligacao);
 
-      if (!resposta.ok) {
-        throw new Error("Falha ao registar o pedido");
-      }
-
-      // 2) Abrir o WhatsApp com a mensagem pré-preenchida e contextual
-      const textoWhatsApp =
-        `Olá! Vi o site da OGM FRIO e quero orçamento para ${servico}.\n\n` +
-        `Nome: ${nome.trim()}\n` +
-        `Telefone: ${telefone.trim()}` +
-        (mensagem.trim() ? `\n\nDetalhes: ${mensagem.trim()}` : "");
-
-      window.open(criarLinkWhatsApp(textoWhatsApp), "_blank");
-
-      // 3) Confirmar ao utilizador
-      setEnviado(true);
-      toast({
-        title: "Pedido enviado com sucesso!",
-        description:
-          "Abrimos o WhatsApp para confirmar o seu pedido. Respondemos o mais rápido possível.",
-      });
-
-      // Limpar o formulário após o envio
-      setNome("");
-      setTelefone("");
-      setServico("");
-      setMensagem("");
-    } catch (erro) {
-      console.error("Erro ao submeter o pedido:", erro);
-      toast({
-        title: "Não foi possível enviar",
-        description:
-          "Verifique a sua ligação à internet e tente novamente, ou contacte-nos diretamente pelo 929 491 933.",
-        variant: "destructive",
-      });
-    } finally {
-      setAEnviar(false);
+    const janela = window.open(ligacao, "_blank");
+    if (janela) {
+      janela.opener = null;
+    } else {
+      // Pop-up bloqueado: navega na mesma aba
+      window.location.href = ligacao;
     }
+
+    // 2) Tentar guardar na base de dados sem bloquear nem mostrar erros
+    void registarPedidoEmSegundoPlano(dados);
+
+    // 3) Confirmar ao utilizador e limpar o formulário
+    setEnviado(true);
+    setTentou(false);
+    toast({
+      title: "A abrir o WhatsApp…",
+      description: "O seu pedido já está preenchido. Basta enviar a mensagem.",
+    });
+    setNome("");
+    setTelefone("");
+    setServico("");
+    setMensagem("");
   }
 
   return (
@@ -113,22 +126,34 @@ export function FormularioOrcamento() {
       </p>
 
       {enviado ? (
-        <div className="mt-8 rounded-2xl bg-frescor/10 p-6 text-center">
+        <div className="mt-8 rounded-2xl bg-frescor/10 p-6 text-center" role="status">
           <CheckCircle2 className="mx-auto h-12 w-12 text-frescor" />
           <p className="mt-3 font-titulos text-lg font-bold text-primario">
-            Pedido registado com sucesso!
+            Pedido preparado no WhatsApp!
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Se o WhatsApp não abriu automaticamente, contacte-nos pelo
-            número 929 491 933.
+            Envie a mensagem que abriu no WhatsApp para falar com a nossa
+            equipa. Se não abriu, toque no botão abaixo ou ligue para
+            929 491 933.
           </p>
-          <Button
-            onClick={() => setEnviado(false)}
-            variant="outline"
-            className="mt-5 border-primario text-primario rounded-full"
-          >
-            Enviar outro pedido
-          </Button>
+          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={linkWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-bold text-white hover:bg-[#1EBE5A] transition-colors"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Abrir WhatsApp
+            </a>
+            <Button
+              onClick={() => setEnviado(false)}
+              variant="outline"
+              className="h-12 border-primario text-primario rounded-full"
+            >
+              Enviar outro pedido
+            </Button>
+          </div>
         </div>
       ) : (
         <form
@@ -169,25 +194,12 @@ export function FormularioOrcamento() {
           {/* Escolha do serviço */}
           <div className="grid gap-2">
             <Label htmlFor="campo-servico">Serviço pretendido *</Label>
-            <Select value={servico} onValueChange={setServico}>
-              <SelectTrigger
-                id="campo-servico"
-                className="h-12 rounded-xl"
-                aria-label="Escolher o serviço pretendido"
-              >
-                <SelectValue placeholder="Escolha o serviço..." />
-              </SelectTrigger>
-              <SelectContent className="rolagem-elegante">
-                {listaServicos.map((item) => (
-                  <SelectItem key={item.id} value={item.nome}>
-                    {item.nome}
-                  </SelectItem>
-                ))}
-                <SelectItem value="Outro serviço">
-                  Outro serviço (explicar em detalhes)
-                </SelectItem>
-              </SelectContent>
-            </Select>
+            <SeletorServico
+              id="campo-servico"
+              valor={servico}
+              aoAlterar={setServico}
+              invalido={tentou && !servico}
+            />
           </div>
 
           {/* Mensagem opcional */}
@@ -208,20 +220,10 @@ export function FormularioOrcamento() {
           {/* Botão de envio */}
           <Button
             type="submit"
-            disabled={aEnviar}
-            className="h-14 rounded-full bg-primario hover:bg-frescor text-white text-base font-bold transition-colors disabled:opacity-70"
+            className="h-14 rounded-full bg-primario hover:bg-frescor text-white text-base font-bold transition-colors"
           >
-            {aEnviar ? (
-              <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                A enviar pedido...
-              </>
-            ) : (
-              <>
-                <Send className="mr-2 h-5 w-5" />
-                Enviar Pedido de Orçamento
-              </>
-            )}
+            <Send className="mr-2 h-5 w-5" />
+            Enviar Pedido de Orçamento
           </Button>
 
           <p className="text-xs text-muted-foreground text-center">
