@@ -7,10 +7,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, Snowflake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { informacoesEmpresa, criarLinkWhatsApp } from "@/lib/empresa";
-import { mapaIcones } from "@/components/ogm/mapa-icones";
 
 // Itens do menu de navegação (âncoras internas da página)
 const itensMenu = [
@@ -45,8 +44,6 @@ export function Cabecalho() {
     };
   }, [menuAberto]);
 
-  const IconeNeve = mapaIcones.neve;
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -76,7 +73,6 @@ export function Cabecalho() {
                 width={48}
                 height={48}
                 className="h-10 w-10 object-contain"
-                priority
               />
             </div>
             <div className="leading-tight">
@@ -179,7 +175,7 @@ export function Cabecalho() {
                 className="flex items-center justify-between rounded-2xl px-5 py-4 text-lg font-semibold text-primario bg-gelo hover:bg-gelo-escuro transition-colors"
               >
                 {item.rotulo}
-                <IconeNeve className="h-5 w-5 text-frescor" />
+                <Snowflake className="h-5 w-5 text-frescor" />
               </a>
             ))}
 

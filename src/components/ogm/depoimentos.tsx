@@ -1,5 +1,3 @@
-"use client";
-
 // ============================================================
 // DEPOIMENTOS: carrossel automático contínuo (marquee suave)
 // que pausa ao passar o rato. As avaliações deslizam sem
@@ -119,7 +117,7 @@ export function Depoimentos() {
             width={1280}
             height={480}
             className="w-full h-52 sm:h-64 object-cover"
-            sizes="(max-width: 1024px) 100vw, 896px"
+            sizes="(min-width: 1280px) 1216px, 100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primario-escuro/85 via-primario-escuro/40 to-transparent flex items-center justify-start">
             <div className="px-8 sm:px-12">

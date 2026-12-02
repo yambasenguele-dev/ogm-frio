@@ -1,55 +1,14 @@
-"use client";
-
 // ============================================================
 // PORQUE-ESCOLHER: diferenciais da empresa, contadores
 // animados e os 3 passos de "Como funciona"
 // ============================================================
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
 import { PhoneCall, FileSearch, Wrench } from "lucide-react";
 import { diferenciais, dadosContadores, passosComoFunciona } from "@/lib/empresa";
 import { mapaIcones } from "@/components/ogm/mapa-icones";
 import { RevelarScroll } from "@/components/ogm/revelar-scroll";
-
-// ---------- Contador animado individual ----------
-function ContadorAnimado({
-  valor,
-  sufixo,
-}: {
-  valor: number;
-  sufixo: string;
-}) {
-  const referencia = useRef<HTMLSpanElement>(null);
-  const visivel = useInView(referencia, { once: true, margin: "-40px" });
-  const [valorAtual, setValorAtual] = useState(0);
-
-  useEffect(
-    function animarContagem() {
-      if (!visivel) return;
-      const duracaoMs = 1600;
-      const inicio = performance.now();
-
-      function passo(agora: number) {
-        const progresso = Math.min((agora - inicio) / duracaoMs, 1);
-        // Easing suave para a contagem
-        const facilidade = 1 - Math.pow(1 - progresso, 3);
-        setValorAtual(Math.round(facilidade * valor));
-        if (progresso < 1) requestAnimationFrame(passo);
-      }
-      requestAnimationFrame(passo);
-    },
-    [visivel, valor]
-  );
-
-  return (
-    <span ref={referencia} className="font-titulos text-4xl sm:text-5xl font-extrabold text-primario">
-      {valorAtual.toLocaleString("pt-AO")}
-      <span className="text-frescor">{sufixo}</span>
-    </span>
-  );
-}
+import { ContadorAnimado } from "@/components/ogm/contador-animado";
 
 // ---------- Ícones dos 3 passos ----------
 const iconesPassos = [PhoneCall, FileSearch, Wrench];
@@ -104,20 +63,12 @@ export function PorqueEscolher() {
 
             {/* ---------- Grelha de diferenciais ---------- */}
             <div className="lg:col-span-8 grid sm:grid-cols-2 gap-6">
-              {diferenciais.map((diferencial, indice) => {
+              {diferenciais.map((diferencial) => {
                 const IconeDiferencial = mapaIcones[diferencial.icone];
                 return (
-                  <motion.div
+                  <div
                     key={diferencial.id}
-                    initial={{ opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{
-                      duration: 0.5,
-                      delay: (indice % 2) * 0.1,
-                      ease: [0.21, 0.47, 0.32, 0.98],
-                    }}
-                    className="group cartao-brilho rounded-3xl bg-white p-7 shadow-sm ring-1 ring-border hover:shadow-xl hover:shadow-primario/10 hover:-translate-y-1 transition-all duration-300"
+                    className="revelar group cartao-brilho rounded-3xl bg-white p-7 shadow-sm ring-1 ring-border hover:shadow-xl hover:shadow-primario/10 hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-primario group-hover:bg-frescor transition-colors duration-300">
                       {IconeDiferencial && (
@@ -130,7 +81,7 @@ export function PorqueEscolher() {
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {diferencial.descricao}
                     </p>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -168,17 +119,9 @@ export function PorqueEscolher() {
             {passosComoFunciona.map((passo, indice) => {
               const IconePasso = iconesPassos[indice];
               return (
-                <motion.div
+                <div
                   key={passo.numero}
-                  initial={{ opacity: 0, y: 36 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.55,
-                    delay: indice * 0.15,
-                    ease: [0.21, 0.47, 0.32, 0.98],
-                  }}
-                  className="relative text-center"
+                  className="revelar relative text-center"
                 >
                   <div className="relative mx-auto flex h-32 w-32 items-center justify-center">
                     {/* Anel externo com rotação suave ao passar o rato */}
@@ -197,7 +140,7 @@ export function PorqueEscolher() {
                   <p className="mt-3 text-sm leading-relaxed text-white/70 max-w-xs mx-auto">
                     {passo.descricao}
                   </p>
-                </motion.div>
+                </div>
               );
             })}
           </div>

@@ -3,17 +3,22 @@ import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-// Tipografia elegante: Plus Jakarta Sans para títulos, Manrope para o corpo
+// Tipografia elegante: Plus Jakarta Sans para títulos, Manrope para o corpo.
+// Só carregamos os pesos realmente usados no site (menos ficheiros de fonte):
+//  - Títulos (font-titulos): 700 (bold) e 800 (extrabold)
+//  - Corpo: 400 (normal), 600 (semibold) e 700 (bold)
 const fonteTitulos = Plus_Jakarta_Sans({
   variable: "--fonte-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["700", "800"],
+  display: "swap",
 });
 
 const fonteCorpo = Manrope({
   variable: "--fonte-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
+  display: "swap",
 });
 
 // ---------- Metadados SEO do site ----------

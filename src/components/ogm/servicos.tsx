@@ -1,5 +1,3 @@
-"use client";
-
 // ============================================================
 // SERVIÇOS: cartões com todos os serviços da OGM FRIO,
 // imagem, ícone, descrição e botão "Peça Orçamento"
@@ -7,7 +5,6 @@
 // ============================================================
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { listaServicos, criarLinkWhatsApp, mensagemOrcamentoServico } from "@/lib/empresa";
 import { mapaIcones } from "@/components/ogm/mapa-icones";
@@ -48,20 +45,12 @@ export function Servicos() {
 
         {/* ---------- Grelha de cartões de serviços ---------- */}
         <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {listaServicos.map((servico, indice) => {
+          {listaServicos.map((servico) => {
             const IconeServico = mapaIcones[servico.icone];
             return (
-              <motion.article
+              <article
                 key={servico.id}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.55,
-                  delay: (indice % 3) * 0.08,
-                  ease: [0.21, 0.47, 0.32, 0.98],
-                }}
-                className="group cartao-brilho flex flex-col rounded-3xl bg-white ring-1 ring-border overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-primario/10 hover:-translate-y-1.5 transition-all duration-300"
+                className="revelar group cartao-brilho flex flex-col rounded-3xl bg-white ring-1 ring-border overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-primario/10 hover:-translate-y-1.5 transition-all duration-300"
               >
                 {/* ---------- Imagem do serviço ---------- */}
                 <div className="relative h-52 overflow-hidden">
@@ -109,7 +98,7 @@ export function Servicos() {
                     </span>
                   </a>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

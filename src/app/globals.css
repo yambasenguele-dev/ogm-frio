@@ -260,3 +260,131 @@
     radial-gradient(rgba(14, 165, 164, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
 }
+
+/* ============================================================
+   ANIMAÇÕES EM CSS PURO (substituem o Framer Motion)
+   Sem JavaScript: não pesam no bundle nem na hidratação.
+   ============================================================ */
+
+/* Entrada ao carregar a página (hero, botão flutuante).
+   Use --atraso e --entrar-y inline para variar cada elemento. */
+@keyframes entrar-cima {
+  from {
+    opacity: 0;
+    transform: translateY(var(--entrar-y, 28px)) scale(var(--entrar-escala, 1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.entrar {
+  animation: entrar-cima 0.65s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--atraso, 0s);
+}
+
+/* Revelar ao rolar a página: usa a "scroll-driven animation" do CSS.
+   Em navegadores sem suporte o conteúdo aparece logo, sem animação. */
+@keyframes revelar-entrada {
+  from {
+    opacity: 0;
+    transform: translate(var(--revelar-x, 0), var(--revelar-y, 32px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .revelar {
+    animation: revelar-entrada linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+/* Botão de WhatsApp: surge com um pequeno "pop" */
+@keyframes surgir-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.surgir-pop {
+  animation: surgir-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 1s;
+}
+
+/* Dica do WhatsApp: aparece aos 3,5s e desaparece aos 12s (duração total 12s) */
+@keyframes dica-whatsapp {
+  0%,
+  29% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.92);
+    visibility: hidden;
+  }
+  33%,
+  95% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.92);
+    visibility: hidden;
+  }
+}
+
+.dica-whatsapp {
+  animation: dica-whatsapp 12s ease-out both;
+}
+
+/* Lightbox da galeria */
+@keyframes lightbox-fundo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-imagem {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fundo {
+  animation: lightbox-fundo 0.2s ease-out both;
+}
+
+.lightbox-imagem {
+  animation: lightbox-imagem 0.3s ease-out both;
+}
+
+/* Respeitar a preferência "reduzir movimento" do sistema */
+@media (prefers-reduced-motion: reduce) {
+  .entrar,
+  .revelar,
+  .surgir-pop,
+  .lightbox-fundo,
+  .lightbox-imagem,
+  .flutuar-suave,
+  .anel-pulsante {
+    animation: none !important;
+  }
+}

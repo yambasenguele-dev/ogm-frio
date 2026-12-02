@@ -1,58 +1,48 @@
-"use client";
-
 // ============================================================
-// REVELAR-SCROLL: componente que revela o conteúdo com
-// animação suave quando entra na área visível do ecrã
+// REVELAR-SCROLL: revela o conteúdo com uma animação suave
+// quando entra na área visível do ecrã.
+//
+// Agora é um Server Component: a animação é feita só com CSS
+// (scroll-driven animations, ver globals.css), sem JavaScript
+// e sem Framer Motion. Em navegadores sem suporte, o conteúdo
+// simplesmente aparece sem animação.
 // ============================================================
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 interface PropriedadesRevelar {
   // Conteúdo que será revelado (passado como filho JSX)
   children: ReactNode;
   // Direção de entrada da animação
   direcao?: "cima" | "baixo" | "esquerda" | "direita";
-  // Atraso em segundos (para efeito cascata)
+  // Mantidos por compatibilidade com o código existente.
+  // (a animação ligada ao scroll não usa atraso nem duração)
   atraso?: number;
   duracao?: number;
   classeExtra?: string;
 }
 
+// Deslocamentos iniciais conforme a direção escolhida
+const deslocamentos = {
+  cima: { x: "0px", y: "32px" },
+  baixo: { x: "0px", y: "-32px" },
+  esquerda: { x: "40px", y: "0px" },
+  direita: { x: "-40px", y: "0px" },
+} as const;
+
 export function RevelarScroll({
   children,
   direcao = "cima",
-  atraso = 0,
-  duracao = 0.6,
   classeExtra,
 }: PropriedadesRevelar) {
-  const respeitarMovimentoReduzido = useReducedMotion();
-
-  // Deslocamentos iniciais conforme a direção escolhida
-  const deslocamentos = {
-    cima: { y: 32, x: 0 },
-    baixo: { y: -32, x: 0 },
-    esquerda: { y: 0, x: 40 },
-    direita: { y: 0, x: -40 },
-  } as const;
-
-  const inicial = respeitarMovimentoReduzido
-    ? { opacity: 0 }
-    : { opacity: 0, ...deslocamentos[direcao] };
+  const { x, y } = deslocamentos[direcao];
 
   return (
-    <motion.div
-      className={classeExtra}
-      initial={inicial}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: duracao,
-        delay: atraso,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      }}
+    <div
+      className={`revelar${classeExtra ? ` ${classeExtra}` : ""}`}
+      style={{ "--revelar-x": x, "--revelar-y": y } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

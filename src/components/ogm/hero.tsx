@@ -1,15 +1,22 @@
-"use client";
-
 // ============================================================
 // HERO: secção de abertura impactante com fundo escuro,
 // profundidade 3D, badges de confiança e botões de ação
 // ============================================================
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, BadgeCheck, Clock, Snowflake, Sparkles } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { criarLinkWhatsApp } from "@/lib/empresa";
+
+// Atraso/deslocamento da animação de entrada (CSS puro, ver globals.css)
+function entrada(atraso: number, y = 28, escala = 1): CSSProperties {
+  return {
+    "--atraso": `${atraso}s`,
+    "--entrar-y": `${y}px`,
+    "--entrar-escala": escala,
+  } as CSSProperties;
+}
 
 export function Hero() {
   return (
@@ -26,6 +33,7 @@ export function Hero() {
           fill
           className="object-cover opacity-60"
           priority
+          quality={60}
           sizes="100vw"
         />
         {/* Camadas de profundidade sobre a imagem */}
@@ -42,11 +50,9 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             {/* Selo superior: aberto 24 horas */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/25 px-4 py-2 mb-8"
+            <div
+              style={entrada(0.05, 20)}
+              className="entrar inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/25 px-4 py-2 mb-8"
             >
               <span className="relative flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-frescor opacity-75 animate-ping" />
@@ -55,14 +61,12 @@ export function Hero() {
               <span className="text-sm font-semibold text-white tracking-wide">
                 Aberto 24 horas · Luanda, Angola
               </span>
-            </motion.div>
+            </div>
 
             {/* Frase forte do hero */}
-            <motion.h1
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="font-titulos text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white leading-[1.08] tracking-tight"
+            <h1
+              style={entrada(0.12)}
+              className="entrar font-titulos text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white leading-[1.08] tracking-tight"
             >
               Soluções profissionais em{" "}
               <span className="relative inline-block text-frescor">
@@ -82,26 +86,22 @@ export function Hero() {
                 </svg>
               </span>
               , Climatização e Construção Civil
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="mt-6 text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl"
+            <p
+              style={entrada(0.22)}
+              className="entrar mt-6 text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl"
             >
               A <strong className="text-white font-semibold">OGM FRIO</strong>{" "}
               instala, mantém e repara o seu equipamento com técnica,
               rapidez e garantia. Orçamento grátis e atendimento 24 horas —
               do ar condicionado à obra, cuidamos de tudo.
-            </motion.p>
+            </p>
 
             {/* ---------- Botões de ação ---------- */}
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="mt-10 flex flex-col sm:flex-row gap-4"
+            <div
+              style={entrada(0.32)}
+              className="entrar mt-10 flex flex-col sm:flex-row gap-4"
             >
               <a
                 href={criarLinkWhatsApp(
@@ -128,14 +128,12 @@ export function Hero() {
                   Ver Serviços
                 </Button>
               </a>
-            </motion.div>
+            </div>
 
             {/* ---------- Badges de confiança ---------- */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.75 }}
-              className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3"
+            <div
+              style={entrada(0.45, 0)}
+              className="entrar mt-12 flex flex-wrap items-center gap-x-8 gap-y-3"
             >
               {[
                 { icone: BadgeCheck, texto: "Serviço Garantido" },
@@ -150,15 +148,13 @@ export function Hero() {
                   <span className="text-sm font-semibold">{selo.texto}</span>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* ---------- Cartão flutuante com profundidade ---------- */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45 }}
-            className="hidden lg:block lg:col-span-5"
+          <div
+            style={entrada(0.3, 40, 0.92)}
+            className="entrar hidden lg:block lg:col-span-5"
           >
             <div
               className="relative mx-auto max-w-md"
@@ -171,7 +167,7 @@ export function Hero() {
                   width={720}
                   height={540}
                   className="w-full h-[26rem] object-cover"
-                  priority
+                  sizes="448px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primario-escuro/90 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
@@ -204,7 +200,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
